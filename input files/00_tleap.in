@@ -1,0 +1,20 @@
+source leaprc.protein.ff14SB
+source leaprc.water.tip3p
+source leaprc.gaff2
+
+RAD = loadmol2 ../parameters/RAD.mol2
+loadamberparams ../parameters/RAD.frcmod
+FMN = loadmol2 ../parameters/FMN.mol2
+loadamberparams ../parameters/FMN.frcmod
+loadamberparams frcmod.ions1lm_1264_tip3p
+loadamberparams frcmod.ions234lm_1264_tip3p
+
+complex = loadpdb Protein.pdb
+addions complex Na+ 0
+addions complex Cl- 0
+solvatebox complex TIP3PBOX 10.0
+setbox complex "vdw"
+charge complex
+check complex
+saveamberparm complex Protein.prmtop Protein.inpcrd
+quit

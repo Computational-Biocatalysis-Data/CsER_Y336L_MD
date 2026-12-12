@@ -1,0 +1,8 @@
+Unrestrained minimisation
+&cntrl
+  imin=1, ntx=1, irest=0,
+  maxcyc=500000, ncyc=120000,
+  ntb=1, ntp=0, cut=10.0,
+  ntc=1, ntf=1, ntr=0,
+  iwrap=1, ntxo=2,
+/
